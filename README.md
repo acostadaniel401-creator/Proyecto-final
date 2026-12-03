@@ -1,5 +1,5 @@
 
-sistema web de registro y liquidacion de pedidos
+sistema web de registro y liquidacion de pedidos para un establecimiento de comidas
 
 proyecto final del curso programacion con javascript - adso - ctma (sena).
 
