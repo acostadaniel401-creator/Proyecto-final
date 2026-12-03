@@ -1,0 +1,453 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+css/
+  styles.css
+js/
+  app.js
+index.html
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="css/styles.css">
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #222;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+}
+
+h1 {
+    text-align: center;
+    color: #1f3a60;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.panel {
+    margin-bottom: 25px;
+}
+
+.fila-controles {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.campo {
+    flex: 1;
+    min-width: 180px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+select,
+input,
+.caja-dato {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fff;
+}
+
+.caja-dato {
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.fila-acciones {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    padding: 10px 18px;
+    border: 1px solid #2e8b57;
+    background-color: #eaf6ef;
+    color: #155724;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #d4edda;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #e9edf2;
+}
+
+.resumen-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.datos-liquidacion p {
+    margin: 6px 0;
+}
+
+.bloque-total {
+    text-align: right;
+}
+
+.total-final {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1f3a60;
+    margin: 0 0 12px 0;
+}
+</file>
+
+<file path="js/app.js">
+// catalogo de productos
+const catalogo = [
+    { codigo: "p001", nombre: "hamburguesa", precio: 15000 },
+    { codigo: "p002", nombre: "perro caliente", precio: 12000 },
+    { codigo: "p003", nombre: "sandwich", precio: 10000 },
+    { codigo: "p004", nombre: "papas fritas", precio: 7000 },
+    { codigo: "p005", nombre: "bebida", precio: 5000 }
+];
+
+// array de objetos para guardar los registros del pedido
+let pedido = [];
+
+// referencias a elementos del dom
+const selectProducto = document.getElementById("select-producto");
+const precioUnitario = document.getElementById("precio-unitario");
+const inputCantidad = document.getElementById("input-cantidad");
+const subtotalPrevio = document.getElementById("subtotal-previo");
+const btnAgregar = document.getElementById("btn-agregar");
+const mensajeError = document.getElementById("mensaje-error");
+const tablaDetalle = document.getElementById("tabla-detalle");
+
+const totalUnidades = document.getElementById("total-unidades");
+const subtotalGeneral = document.getElementById("subtotal-general");
+const porcentajeDescuento = document.getElementById("porcentaje-descuento");
+const valorDescuento = document.getElementById("valor-descuento");
+const totalPagar = document.getElementById("total-pagar");
+const btnNuevo = document.getElementById("btn-nuevo");
+
+// funcion para dar formato de moneda
+function formatearPesos(valor) {
+    return "$" + valor.toLocaleString("es-CO");
+}
+
+// funcion 1: cargar opciones del catalogo en el select
+function cargarCatalogo() {
+    for (let i = 0; i < catalogo.length; i++) {
+        const opcion = document.createElement("option");
+        opcion.value = catalogo[i].codigo;
+        opcion.textContent = catalogo[i].nombre;
+        selectProducto.appendChild(opcion);
+    }
+}
+
+// funcion 2: buscar un producto en el catalogo por codigo
+function obtenerProductoSeleccionado() {
+    const codigo = selectProducto.value;
+    for (let i = 0; i < catalogo.length; i++) {
+        if (catalogo[i].codigo === codigo) {
+            return catalogo[i];
+        }
+    }
+    return null;
+}
+
+// funcion 3: actualizar vista previa de precio unitario y subtotal antes de agregar
+function actualizarVistaPrevia() {
+    const producto = obtenerProductoSeleccionado();
+    const cantidad = Number(inputCantidad.value);
+
+    if (producto === null) {
+        precioUnitario.textContent = "$0";
+        subtotalPrevio.textContent = "$0";
+        return;
+    }
+
+    precioUnitario.textContent = formatearPesos(producto.precio);
+
+    if (cantidad > 0 && Number.isInteger(cantidad)) {
+        const subtotal = producto.precio * cantidad;
+        subtotalPrevio.textContent = formatearPesos(subtotal);
+    } else {
+        subtotalPrevio.textContent = "$0";
+    }
+}
+
+// funcion 4: validar entradas y agregar el registro al array del pedido
+function registrarProducto() {
+    mensajeError.textContent = "";
+    const producto = obtenerProductoSeleccionado();
+    const valorTexto = inputCantidad.value.trim();
+    const cantidad = Number(valorTexto);
+
+    if (producto === null) {
+        mensajeError.textContent = "debe seleccionar un producto del catalogo.";
+        return;
+    }
+
+    if (valorTexto === "" || isNaN(cantidad) || !Number.isInteger(cantidad) || cantidad <= 0) {
+        mensajeError.textContent = "la cantidad debe ser un numero entero mayor que cero.";
+        return;
+    }
+
+    const registro = {
+        nombre: producto.nombre,
+        precio: producto.precio,
+        cantidad: cantidad,
+        subtotal: producto.precio * cantidad
+    };
+
+    pedido.push(registro);
+
+    // limpiar campos de entrada
+    selectProducto.value = "";
+    inputCantidad.value = "";
+    actualizarVistaPrevia();
+
+    // actualizar tabla y resumen
+    renderizarDetalle();
+    calcularLiquidacion();
+}
+
+// funcion 5: mostrar dinamicamente los registros en la tabla html
+function renderizarDetalle() {
+    tablaDetalle.innerHTML = "";
+
+    for (let i = 0; i < pedido.length; i++) {
+        const fila = document.createElement("tr");
+
+        fila.innerHTML =
+            "<td>" + pedido[i].nombre + "</td>" +
+            "<td>" + formatearPesos(pedido[i].precio) + "</td>" +
+            "<td>" + pedido[i].cantidad + "</td>" +
+            "<td>" + formatearPesos(pedido[i].subtotal) + "</td>";
+
+        tablaDetalle.appendChild(fila);
+    }
+}
+
+// funcion 6: calcular unidades totales, subtotal, descuento y total final
+function calcularLiquidacion() {
+    let unidades = 0;
+    let subtotal = 0;
+
+    for (let i = 0; i < pedido.length; i++) {
+        unidades = unidades + pedido[i].cantidad;
+        subtotal = subtotal + pedido[i].subtotal;
+    }
+
+    let porcentaje = 0;
+
+    if (subtotal >= 100000) {
+        porcentaje = 10;
+    } else if (subtotal >= 50000) {
+        porcentaje = 5;
+    } else {
+        porcentaje = 0;
+    }
+
+    const descuento = subtotal * (porcentaje / 100);
+    const total = subtotal - descuento;
+
+    totalUnidades.textContent = unidades;
+    subtotalGeneral.textContent = formatearPesos(subtotal);
+    porcentajeDescuento.textContent = porcentaje;
+    valorDescuento.textContent = formatearPesos(descuento);
+    totalPagar.textContent = formatearPesos(total);
+}
+
+// funcion 7: reiniciar completamente el pedido
+function reiniciarPedido() {
+    pedido = [];
+    selectProducto.value = "";
+    inputCantidad.value = "";
+    mensajeError.textContent = "";
+
+    actualizarVistaPrevia();
+    renderizarDetalle();
+    calcularLiquidacion();
+}
+
+// eventos con addEventListener
+selectProducto.addEventListener("change", actualizarVistaPrevia);
+inputCantidad.addEventListener("input", actualizarVistaPrevia);
+btnAgregar.addEventListener("click", registrarProducto);
+btnNuevo.addEventListener("click", reiniciarPedido);
+
+// inicializacion al cargar la pagina
+cargarCatalogo();
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sistema de pedidos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>sistema de pedidos</h1>
+
+        <section class="panel">
+            <h2>registrar producto</h2>
+            <div class="fila-controles">
+                <div class="campo">
+                    <label for="select-producto">producto:</label>
+                    <select id="select-producto">
+                        <option value="">seleccionar producto</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>precio unitario:</label>
+                    <div id="precio-unitario" class="caja-dato">$0</div>
+                </div>
+
+                <div class="campo">
+                    <label for="input-cantidad">cantidad:</label>
+                    <input type="number" id="input-cantidad" min="1" step="1" placeholder="0">
+                </div>
+            </div>
+
+            <div class="fila-acciones">
+                <button type="button" id="btn-agregar">agregar al pedido</button>
+                <span class="texto-subtotal">subtotal: <strong id="subtotal-previo">$0</strong></span>
+            </div>
+
+            <p id="mensaje-error" class="error"></p>
+        </section>
+
+        <section class="panel">
+            <h2>detalle del pedido</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>producto</th>
+                        <th>precio</th>
+                        <th>cantidad</th>
+                        <th>subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-detalle">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel resumen">
+            <h2>resumen del pedido</h2>
+            <div class="resumen-grid">
+                <div class="datos-liquidacion">
+                    <p>total de unidades: <strong id="total-unidades">0</strong></p>
+                    <p>subtotal: <strong id="subtotal-general">$0</strong></p>
+                    <p>descuento (<span id="porcentaje-descuento">0</span>%): <strong id="valor-descuento">$0</strong></p>
+                </div>
+
+                <div class="bloque-total">
+                    <p class="total-final">Total a pagar: <span id="total-pagar">$0</span></p>
+                    <button type="button" id="btn-nuevo" class="btn-secundario">nuevo pedido</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+</file>
+
+</files>
